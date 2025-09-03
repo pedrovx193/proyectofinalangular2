@@ -1,0 +1,86 @@
+<div class="create-user-container">
+  <mat-card class="form-card">
+    <mat-card-header>      
+      <mat-card-title>Registre un nuevo Usuario</mat-card-title>
+      <mat-card-subtitle>Por favor diligenciar todos los campos</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+      <form [formGroup]="form" (ngSubmit)="onCreate()" class="user-form">
+        
+        
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Nombres y Apellidos</mat-label>
+          <input 
+            matInput 
+            formControlName="name" 
+            placeholder="Digite su nombre y apellidos"
+            required>          
+          <mat-error *ngIf="form.get('name')?.hasError('required')">
+            El nombre es obligatorio
+          </mat-error>
+          <mat-error *ngIf="form.get('name')?.hasError('minlength')">
+            El nombre debe tener al menos 3 caracteres
+          </mat-error>
+        </mat-form-field>
+
+       
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Correo Electrónico</mat-label>
+          <input 
+            matInput 
+            formControlName="email" 
+            placeholder="ejemplo@correo.com"
+            type="email"
+            required>
+           <mat-error *ngIf="form.get('email')?.hasError('required')">
+            El email es obligatorio
+          </mat-error>
+          <mat-error *ngIf="form.get('email')?.hasError('email')">
+            Ingrese un email válido
+          </mat-error>
+        </mat-form-field>
+
+        
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Alias</mat-label>
+          <input 
+            matInput 
+            formControlName="userName" 
+            placeholder="nombre_usuario">          
+          <mat-hint>El Alias es obligatorio</mat-hint>
+        </mat-form-field>
+
+      </form>
+    </mat-card-content>
+
+    <mat-card-actions align="end">         
+      <button 
+        mat-button 
+        type="button" 
+        (click)="form.reset()"
+        [disabled]="creating">
+          Limpiar formulario
+      </button>
+      
+      <button 
+        mat-raised-button 
+        color="primary" 
+        type="submit"
+        (click)="onCreate()"
+        [disabled]="creating || form.invalid">
+        <mat-spinner *ngIf="creating" diameter="20" class="button-spinner"></mat-spinner>
+        
+        {{creating ? 'Creando...' : 'Crear Usuario'}}
+      </button>
+    </mat-card-actions>
+
+    <div *ngIf="message" class="message-container">
+      <div class="message" [class.success]="!message.includes('Error')" [class.error]="message.includes('Error')">
+        
+        <span>{{message}}</span>
+      </div>
+    </div>
+    
+  </mat-card>
+</div>

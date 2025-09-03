@@ -1,0 +1,48 @@
+.app-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.app-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 4px rgba(41, 187, 4, 0.1);
+}
+
+.toolbar-icon {
+  margin-right: 16px;
+}
+
+.toolbar-title {
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.toolbar-spacer {
+  flex: 1 1 auto;
+}
+
+.app-content {
+  flex: 1;
+  padding: 24px;
+  background: #fafafa;
+  min-height: calc(100vh - 120px);
+}
+
+.app-toolbar button {
+  margin-left: 8px;
+}
+
+.app-toolbar button mat-icon {
+  margin-right: 4px;
+}
+
+.active-link {
+  background-color: rgba(255, 255, 255, 0.2);
+  color: rgba(218, 14, 14, 0.884);
+}
+
+
+
